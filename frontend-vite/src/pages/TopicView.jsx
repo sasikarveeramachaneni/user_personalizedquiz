@@ -46,7 +46,7 @@ const TopicView = () => {
     useEffect(() => {
         const fetchAllTopics = async () => {
             try {
-                const response = await fetch("http://localhost:8000/subjects/");
+                const response = await fetch("http://172.168.11.8:8000/subjects/");
                 if (response.ok) {
                     const data = await response.json();
                     const currentSubject = data.subjects.find(

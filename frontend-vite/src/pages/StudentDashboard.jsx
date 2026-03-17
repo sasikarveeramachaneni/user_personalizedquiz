@@ -13,6 +13,7 @@ const SUBJECT_ICONS = {
     history: "🏛️",
     geography: "🌍",
     social: "🗺️",
+    javascript: "💻",
     default: "📚",
 };
 
@@ -45,7 +46,7 @@ const SubjectsNavDropdown = () => {
         const fetchSubjects = async () => {
             setLoadingSubjects(true);
             try {
-                const response = await fetch("http://localhost:8000/subjects/");
+                const response = await fetch("http://172.168.11.8:8000/subjects/");
                 if (!response.ok) throw new Error("Failed to fetch subjects");
                 const data = await response.json();
                 setSubjects(data.subjects || []);
@@ -174,6 +175,75 @@ const SubjectsNavDropdown = () => {
 };
 
 /* ─────────────────────────────────────────────
+   Sample student performance data
+───────────────────────────────────────────── */
+const SAMPLE_STUDENTS = [
+    { id: 1, name: "Riya Sharma", initials: "RS", color: "#4CAF50", level: "Advanced", subjects: ["Physics", "Mathematics"], score: 94, grade: "Excellent" },
+    { id: 2, name: "Arjun Mehta", initials: "AM", color: "#2196F3", level: "Advanced", subjects: ["Chemistry", "Biology"], score: 91, grade: "Excellent" },
+    { id: 3, name: "Priya Nair", initials: "PN", color: "#9C27B0", level: "Basic", subjects: ["English", "History"], score: 87, grade: "Excellent" },
+    { id: 4, name: "Karan Patel", initials: "KP", color: "#FF9800", level: "Intermediate", subjects: ["Mathematics", "Physics"], score: 72, grade: "Good" },
+    { id: 5, name: "Sneha Reddy", initials: "SR", color: "#F44336", level: "Basic", subjects: ["Geography", "Social"], score: 54, grade: "Needs Work" },
+    { id: 6, name: "Vikram Singh", initials: "VS", color: "#607D8B", level: "Basic", subjects: ["English", "Biology"], score: 49, grade: "Struggling" },
+    { id: 7, name: "Ananya Das", initials: "AD", color: "#E91E63", level: "Basic", subjects: ["History", "Geography"], score: 42, grade: "Struggling" },
+];
+
+const LEVEL_COLORS = {
+    Advanced: { bg: "#e8f5e9", text: "#2e7d32", border: "#a5d6a7" },
+    Intermediate: { bg: "#e3f2fd", text: "#1565c0", border: "#90caf9" },
+    Basic: { bg: "#fff3e0", text: "#e65100", border: "#ffcc80" },
+};
+
+/* ─────────────────────────────────────────────
+   StatsCard sub-component
+───────────────────────────────────────────── */
+const StatsCard = ({ icon, iconBg, value, label, subLabel, subColor, badge, badgeColor }) => (
+    <div className="perf-stat-card">
+        <div className="perf-stat-top">
+            <div className="perf-stat-icon" style={{ background: iconBg }}>{icon}</div>
+            {badge !== undefined && (
+                <span className="perf-stat-badge" style={{ color: badgeColor || "var(--accent)" }}>
+                    {badge}
+                </span>
+            )}
+        </div>
+        <div className="perf-stat-value">{value}</div>
+        <div className="perf-stat-label">{label}</div>
+        {subLabel && (
+            <div className="perf-stat-sub" style={{ color: subColor || "var(--ink-muted)" }}>
+                {subLabel}
+            </div>
+        )}
+    </div>
+);
+
+/* ─────────────────────────────────────────────
+   StudentRow sub-component
+───────────────────────────────────────────── */
+const StudentRow = ({ student, onView }) => {
+    const lvl = LEVEL_COLORS[student.level] || LEVEL_COLORS.Basic;
+    return (
+        <div className="perf-student-row">
+            <div className="perf-avatar" style={{ background: student.color }}>
+                {student.initials}
+            </div>
+            <div className="perf-student-info">
+                <div className="perf-student-name">
+                    {student.name}
+                    <span className="perf-level-badge" style={{ background: lvl.bg, color: lvl.text, border: `1px solid ${lvl.border}` }}>
+                        {student.level}
+                    </span>
+                </div>
+                <div className="perf-student-subjects">{student.subjects.join(", ")}</div>
+            </div>
+            <div className="perf-score-block">
+                <div className="perf-score-pct">{student.score}%</div>
+                <div className="perf-score-grade">{student.grade}</div>
+            </div>
+        </div>
+    );
+};
+
+/* ─────────────────────────────────────────────
    Main StudentDashboard
 ───────────────────────────────────────────── */
 const StudentDashboard = () => {
@@ -187,6 +257,14 @@ const StudentDashboard = () => {
     const [quote] = useState(
         MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)]
     );
+
+    // Performance section derived data
+    const struggling = SAMPLE_STUDENTS.filter(s => s.score < 60).slice(0, 3);
+    const excelling = SAMPLE_STUDENTS.filter(s => s.score >= 85).slice(0, 3);
+    const totalStudents = SAMPLE_STUDENTS.length;
+    const needAttention = struggling.length;
+    const topPerformers = excelling.length;
+    const topPct = Math.round((topPerformers / totalStudents) * 100);
 
     const username = localStorage.getItem("username") || "Student";
     const token = localStorage.getItem("token");
@@ -345,6 +423,92 @@ const StudentDashboard = () => {
 
                 {/* ── SKILL PROFICIENCY ── */}
                 <SkillProficiency />
+
+                {/* ── PERFORMANCE STATS CARDS ── */}
+                <section className="perf-stats-row section-block">
+                    <div className="perf-stats-heading-row">
+                        <span className="perf-stats-subheading">Weekly Progress</span>
+                    </div>
+                    <div className="perf-stats-cards">
+                        <StatsCard
+                            icon="👥"
+                            iconBg="rgba(196,124,43,0.12)"
+                            value={totalStudents}
+                            label="Total Students"
+                            subLabel="+12% from last month"
+                            subColor="#2e7d32"
+                            badge={null}
+                        />
+                        <StatsCard
+                            icon="⚠️"
+                            iconBg="rgba(244,67,54,0.1)"
+                            value={needAttention}
+                            label="Need Attention"
+                            subLabel={needAttention === 0 ? "All on track!" : "Requires intervention"}
+                            subColor={needAttention === 0 ? "#2e7d32" : "#c62828"}
+                            badge={`${Math.round((needAttention / totalStudents) * 100)}%`}
+                            badgeColor={needAttention === 0 ? "#2e7d32" : "#c62828"}
+                        />
+                        <StatsCard
+                            icon="🏆"
+                            iconBg="rgba(76,175,80,0.12)"
+                            value={topPerformers}
+                            label="Top Performers"
+                            subLabel="Exceptional progress"
+                            subColor="#2e7d32"
+                            badge={`${topPct}%`}
+                            badgeColor="#2e7d32"
+                        />
+                    </div>
+                </section>
+
+                {/* ── STRUGGLING & EXCELLING ── */}
+                <section className="section-block perf-section">
+                    <div className="perf-section-header">
+                        <div>
+                            <h2 className="perf-section-title">Struggling &amp; Excelling</h2>
+                            <p className="perf-section-sub">Students needing attention and top performers</p>
+                        </div>
+                    </div>
+
+                    {/* Bottom 3 Struggling */}
+                    <div className="perf-group">
+                        <div className="perf-group-label perf-group-label--struggle">
+                            <span>⊙</span> Bottom {Math.min(3, struggling.length)} Struggling
+                        </div>
+                        {struggling.length === 0 ? (
+                            <div className="perf-all-clear">
+                                <span className="perf-all-clear-icon">🏆</span>
+                                <p>All students on track!</p>
+                            </div>
+                        ) : (
+                            <div className="perf-student-list">
+                                {struggling.map(s => (
+                                    <StudentRow key={s.id} student={s} onView={() => { }} />
+                                ))}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Top Excelling */}
+                    <div className="perf-group">
+                        <div className="perf-group-label perf-group-label--excel">
+                            <span>🏅</span> Top Excelling
+                        </div>
+                        {excelling.length === 0 ? (
+                            <div className="perf-all-clear">
+                                <span className="perf-all-clear-icon">📈</span>
+                                <p>No top performers yet. Keep learning!</p>
+                            </div>
+                        ) : (
+                            <div className="perf-student-list">
+                                {excelling.map(s => (
+                                    <StudentRow key={s.id} student={s} onView={() => { }} />
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </section>
 
                 {/* ── QUICK ACTIONS ── */}
                 <section className="section-block">

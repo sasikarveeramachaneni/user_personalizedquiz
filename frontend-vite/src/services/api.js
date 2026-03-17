@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = "http://172.168.11.8:8000";
 
 /* ---------- AUTH ---------- */
 

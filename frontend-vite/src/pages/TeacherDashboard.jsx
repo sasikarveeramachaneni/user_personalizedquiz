@@ -444,6 +444,7 @@ export default function TeacherDashboard({ onLogout }) {
                                         <option value="chemistry">Chemistry</option>
                                         <option value="english">English</option>
                                         <option value="social">Social</option>
+                                        <option value="javascript">JavaScript</option>
                                     </select>
 
                                     <select
@@ -457,7 +458,8 @@ export default function TeacherDashboard({ onLogout }) {
                                             (filterSubject === "physics" ? ["mechanics", "optics"] :
                                                 filterSubject === "chemistry" ? ["organic", "inorganic"] :
                                                     filterSubject === "english" ? ["grammar", "literature"] :
-                                                        filterSubject === "social" ? ["history", "geography"] : []
+                                                        filterSubject === "social" ? ["history", "geography"] :
+                                                            filterSubject === "javascript" ? ["objects", "datatypes"] : []
                                             ).map(t => <option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>)
                                         }
                                     </select>
@@ -610,6 +612,7 @@ export default function TeacherDashboard({ onLogout }) {
                                     <option value="chemistry">Chemistry</option>
                                     <option value="english">English</option>
                                     <option value="social">Social</option>
+                                    <option value="javascript">JavaScript</option>
                                 </select>
                                 <input
                                     className="teacher-input"

@@ -7,15 +7,17 @@ const MASTERY_DATA = {
     english:   { mastery: 60 },
     social:    { mastery: 20 },
     chemistry: { mastery: 10 },
+    javascript: { mastery: 0 },
 };
 
-const SUBJECTS = ["physics", "english", "social", "chemistry"];
+const SUBJECTS = ["physics", "english", "social", "chemistry", "javascript"];
 
 const SUBJECT_ICONS = {
     physics:   "⚛️",
     english:   "📖",
     social:    "🗺️",
     chemistry: "🧪",
+    javascript: "💻",
 };
 
 /* ── Animated counter ── */

@@ -360,6 +360,335 @@
 }
 
 /* ══════════════════════════════════════
+   PERFORMANCE STATS CARDS
+══════════════════════════════════════ */
+.perf-stats-row {
+  margin-bottom: 0;
+}
+
+.perf-stats-heading-row {
+  margin-bottom: 14px;
+}
+
+.perf-stats-subheading {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.perf-stats-subheading::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.perf-stats-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.perf-stat-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 22px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: box-shadow 0.22s, transform 0.22s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.perf-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #e8a44a);
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+
+.perf-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.perf-stat-card:hover::before {
+  opacity: 1;
+}
+
+.perf-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.perf-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.perf-stat-badge {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.perf-stat-value {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-family: system-ui, sans-serif;
+}
+
+.perf-stat-label {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-family: system-ui, sans-serif;
+  font-style: italic;
+}
+
+.perf-stat-sub {
+  font-size: 12px;
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+  margin-top: 2px;
+}
+
+/* ══════════════════════════════════════
+   STRUGGLING & EXCELLING SECTION
+══════════════════════════════════════ */
+.perf-section {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 28px 28px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-top: 32px;
+}
+
+.perf-section-header {
+  margin-bottom: 28px;
+}
+
+.perf-section-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  font-family: 'Georgia', serif !important;
+  margin-bottom: 4px !important;
+}
+
+/* Override the ::before pseudo for perf-section-title */
+.perf-section-title::before {
+  display: none !important;
+}
+
+.perf-section-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-style: italic;
+  font-family: system-ui, sans-serif;
+  margin: 0;
+}
+
+.perf-group {
+  margin-bottom: 24px;
+}
+
+.perf-group:last-child {
+  margin-bottom: 0;
+}
+
+.perf-group-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+
+.perf-group-label--struggle {
+  color: #c62828;
+}
+
+.perf-group-label--excel {
+  color: #2e7d32;
+}
+
+.perf-all-clear {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.06) 0%, rgba(76, 175, 80, 0.12) 100%);
+  border: 1.5px solid rgba(76, 175, 80, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.perf-all-clear-icon {
+  font-size: 36px;
+  display: block;
+}
+
+.perf-all-clear p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2e7d32;
+  font-family: system-ui, sans-serif;
+  margin: 0;
+}
+
+.perf-student-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.perf-student-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--sepia-50);
+  transition: all 0.2s var(--ease-spring);
+}
+
+.perf-student-row:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.perf-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  font-family: system-ui, sans-serif;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+.perf-student-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.perf-student-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.perf-level-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.perf-student-subjects {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-family: system-ui, sans-serif;
+  margin-top: 2px;
+  font-style: italic;
+}
+
+.perf-score-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.perf-score-pct {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.perf-score-grade {
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-family: system-ui, sans-serif;
+  font-style: italic;
+}
+
+@media (max-width: 800px) {
+  .perf-stats-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .perf-section {
+    padding: 20px 16px 18px;
+  }
+
+  .perf-section-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .perf-stats-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .perf-student-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ══════════════════════════════════════
    QUICK ACTIONS
 ══════════════════════════════════════ */
 .quick-actions-grid {

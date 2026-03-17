@@ -77,7 +77,7 @@ const MySubjects = () => {
     useEffect(() => {
         const fetchSubjects = async () => {
             try {
-                const response = await fetch("http://localhost:8000/subjects/");
+                const response = await fetch("http://172.168.11.8:8000/subjects/");
                 if (!response.ok) {
                     throw new Error("Failed to fetch subjects");
                 }
